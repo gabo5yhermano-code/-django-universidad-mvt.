@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Oferta Académica - Cursos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+    <h1 class="mb-3">Catálogo de Cursos</h1>
+    <p class="text-muted">Total de cursos disponibles: {{ total_cursos }}</p>
+
+    <div class="row">
+        {% for curso in cursos %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ curso.nombre }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">Código: {{ curso.codigo }}</h6>
+                    
+                    <!-- Acceso a la relación ForeignKey en DTL -->
+                    <p class="card-text">
+                        <strong>Profesor:</strong> {{ curso.profesor.nombre }}
+                    </p>
+                    <p class="card-text">
+                        <strong>Alumnos inscritos:</strong> {{ curso.estudiantes.count }}
+                    </p>
+
+                    <!-- Enlace dinámico usando la etiqueta {% url %} -->
+                    <a href="{% url 'web_detalle_curso' curso.pk %}" class="btn btn-primary btn-sm">
+                        Ver Detalle
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="alert alert-warning">No hay cursos registrados en el sistema.</div>
+        {% endfor %}
+    </div>
+</body>
+</html>
+
+<div id="detalle" class="html"></div>
+
+#plantilla reutilisable del formulario
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ titulo }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">{{ titulo }}</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Formulario de envío POST -->
+                    <form method="post" novalidate>
+                        <!-- Protección obligatoria contra ataques CSRF -->
+                        {% csrf_token %}
+
+                        <!-- Despliegue automático de campos y validaciones con DTL -->
+                        {% for field in form %}
+                            <div class="mb-3">
+                                <label for="{{ field.id_for_label }}" class="form-label font-weight-bold">
+                                    {{ field.label }}
+                                </label>
+                                {{ field }}
+                                
+                                {% if field.help_text %}
+                                    <div class="form-text text-muted">{{ field.help_text }}</div>
+                                {% endif %}
+                                
+                                <!-- Mensajes de error de validación -->
+                                {% for error in field.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{% url 'web_lista_cursos' %}" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-success">Guardar Registro</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

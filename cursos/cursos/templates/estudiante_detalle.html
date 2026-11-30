@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h3>Ficha del Estudiante</h3>
+        <a href="{% url 'estudiantes_lista' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+    </div>
+    <div class="card-body">
+        <p><strong>Nombre:</strong> {{ estudiante.nombre }}</p>
+        <p><strong>Email:</strong> {{ estudiante.email }}</p>
+    </div>
+</div>
+
+<!-- Sección de Cursos Inscritos (Relación N:M) -->
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4>Cursos Inscritos</h4>
+        <!-- Botón que despliega el formulario o redirige a la inscripción -->
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalInscribir">
+            + Inscribir a Nuevo Curso
+        </button>
+    </div>
+    <div class="card-body">
+        <ul class="list-group">
+            {% for curso in estudiante.cursos.all %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ curso.nombre }}
+                    <span class="badge bg-primary rounded-pill">{{ curso.codigo }}</span>
+                </li>
+            {% empty %}
+                <li class="list-group-item text-muted">Este estudiante aún no está inscrito en ningún curso.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<!-- Modal para vincular un nuevo curso -->
+<div class="modal fade" id="modalInscribir" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" action="{% url 'inscribir_curso' estudiante.id %}">
+                {% csrf_token %}
+                <div class="modal-header">
+                    <h5 class="modal-title">Vincular a un Curso</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="curso_id" class="form-label">Selecciona un curso disponible:</label>
+                    <select name="curso_id" id="curso_id" class="form-select" required>
+                        {% for curso in cursos_disponibles %}
+                            <option value="{{ curso.id }}">{{ curso.nombre }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-success">Inscribir</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

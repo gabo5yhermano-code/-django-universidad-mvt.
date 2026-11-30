@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del Profesor</title>
+</head>
+<body>
+    <h1>Información del Profesor</h1>
+    <p><strong>Nombre:</strong> {{ profesor.nombre }}</p>
+    <p><strong>Especialidad:</strong> {{ profesor.especialidad }}</p>
+
+    <h2>Cursos que dicta:</h2>
+    <ul>
+        {% for curso in profesor.cursos.all %}
+            <li>{{ curso.nombre }} (Código: {{ curso.codigo }})</li>
+        {% empty %}
+            <li>Este profesor no tiene cursos asignados actualmente.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
