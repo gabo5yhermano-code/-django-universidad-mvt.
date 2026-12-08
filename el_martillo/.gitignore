@@ -1,0 +1,5 @@
+venv/
+preyectov2/
+db.sqlite3
+__pycache__/
+media/

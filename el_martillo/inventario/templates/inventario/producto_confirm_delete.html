@@ -1,0 +1,14 @@
+{% extends 'inventario/base.html' %}
+{% block content %}
+<div class="card col-md-6 mx-auto border-danger shadow-sm">
+    <div class="card-body text-center">
+        <h4 class="text-danger">¿Eliminar producto?</h4>
+        <p>Estás a punto de retirar <strong>{{ object.nombre }}</strong> del inventario.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{% url 'catalogo' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [BASE_DIR / 'templates'],  # <--- Modifica esta línea
+        'APP_DIRS': True,
+        # ... deja el resto igual ...
